@@ -12,27 +12,33 @@
       * Ingress VIEWER_IP      Port 8080
       * Ingress SSH My_pub_IP  Port 22
     - Create files
+      * app.py and Dockerfile
     - Create container
+      * oracle_app
+    - Ensure recovery and correct outputs
         
 # Implementation
 ## In User Data:
-
 ```bash
 #!/usr/bin/env bash
 ufw default deny incoming
 ufw default allow outgoing 
 ufw allow from 136.58.39.82 to any port 22 proto tcp
-ufw allow from VIEWER_IP to any port 8080 proto tcp
 ufw --force enable
-
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -y
-sudo apt-get install -y docker.io
 ```
+
 For evaluation:
 ```
 ufw allow from VIEWER_IP to any port 8080 proto tcp
 ```
+
+## Docker Setup
+```
+docker build -t oracle_app:v2.1 .
+
+docker run -d --name hello-web --restart always -p 8080:8080 oracle_app:v2.1
+```
+
 ## Python Script
 ```
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -42,7 +48,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             self.send_response(200)
             self.end_headers()
-            self.wfile.write(b"Hello, World!\n")
+            self.wfile.write(b"This IS the employee you are looking for!  - Obi-Wan Kenobi\n")
         elif self.path == "/health":
             self.send_response(200)
             self.end_headers()
@@ -61,13 +67,24 @@ EXPOSE 8080
 CMD ["python", "app.py"]
 ```
 ## Commands
+  - Check Docker Status
+    ```sudo systemctl status docker```
   - Check ufw status
-    ```
-    sudo ufw status
-    ```
+    ```sudo ufw status```
   - Show / and /health
-    * ```/``` Expected output of ```200 Hello, world!```
+    * On the VM:
+    ```
+    curl -i http://localhost:8080/
+    curl -i http://localhost:8080/health
+    ```
+    * From evaluator:
+    ```
+    curl -i http://54.147.134.135:8080/
+    curl -i http://54.147.134.135:8080/health
+    ```
+    * ```/``` Expected output of ```200 This is the employee you are looking for  -Obi Wan Kenobi```
     * ```/health``` Expected output of ```200 OK```
   - Kill application process with out stopping the container
+    * ```docker kill --signal=SIGHUP oracle_app```
   - verify automatic recovery
   - Reboot VM and verify service startup (Show captured reboot evidence)
