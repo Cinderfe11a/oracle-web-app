@@ -70,8 +70,10 @@ CMD ["python", "app.py"]
 ## Commands
   - Check Docker Status
     ```sudo systemctl status docker```
+    
   - Check ufw status
     ```sudo ufw status```
+    
   - Show / and /health
     * On the VM:
     ```
@@ -85,7 +87,15 @@ CMD ["python", "app.py"]
     ```
     * ```/``` Expected output of ```200 OK <...> This IS the employee you are looking for!  - Obi-Wan Kenobi```
     * ```/health``` Expected output of ```200 OK```
+      
   - Kill application process with out stopping the container
     * ```docker kill --signal=SIGHUP oracle_app```
-  - verify automatic recovery
+      
+  - Verify automatic recovery
+    
   - Reboot VM and verify service startup (Show captured reboot evidence)
+    
+  - Docker Logs
+    * ```docker logs oracle_app```
+  - Deployed Image Tag
+    * ```docker inspect --format='Tag: {{.Config.Image}} | Digest: {{.Image}}' oracle_app```
