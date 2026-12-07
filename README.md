@@ -34,6 +34,25 @@ ufw allow from VIEWER_IP to any port 8080 proto tcp
 
 ## Docker Setup
 ```
+<summary>Code from Docker to set up the official repository<summary>
+
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+
 docker build -t oracle_app:v2.1 .
 
 docker run -d --name hello-web --restart always -p 8080:8080 oracle_app:v2.1
