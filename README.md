@@ -10,7 +10,7 @@
     - Security Group
       * Egress 0.0.0.0/0       All
       * Ingress VIEWER_IP      Port 8080
-      * Ingress SSH My_pub_IP  Port 22
+      * Ingress SSH MY_IP      Port 22
     - Create files
       * app.py and Dockerfile
     - Create container
@@ -23,7 +23,7 @@
 #!/usr/bin/env bash
 ufw default deny incoming
 ufw default allow outgoing 
-ufw allow from 136.58.39.82 to any port 22 proto tcp
+ufw allow from <MY_IP> to any port 22 proto tcp
 ufw --force enable
 ```
 
