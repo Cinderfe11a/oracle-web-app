@@ -78,12 +78,12 @@ CMD ["python", "app.py"]
     curl -i http://localhost:8080/
     curl -i http://localhost:8080/health
     ```
-    * From evaluator:
+    * Remote:
     ```
     curl -i http://54.147.134.135:8080/
     curl -i http://54.147.134.135:8080/health
     ```
-    * ```/``` Expected output of ```200 This is the employee you are looking for  -Obi Wan Kenobi```
+    * ```/``` Expected output of ```200 This IS the employee you are looking for!  - Obi-Wan Kenobi```
     * ```/health``` Expected output of ```200 OK```
   - Kill application process with out stopping the container
     * ```docker kill --signal=SIGHUP oracle_app```
