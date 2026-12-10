@@ -21,7 +21,8 @@
   1. A robust script could be created and placed in User Data to remove manual steps.
   2. EC2 + Auto Scaling + Two or more Availability Zones + Application Load Balancer for failover.
   3. Utilizing AWS Web Access Firewall instead of ufw.
-  4. AWS Cloudwatch for healthchecks and notifications
+  4. AWS Cloudwatch for healthchecks and notifications.
+  5. Use HTTPS.
   
 # Implementation
 ## In User Data:
