@@ -122,8 +122,8 @@ CMD ["python", "app.py"]
     * ```docker logs oracle_app```
   - Deployed Image Tag
     * ```docker inspect --format='Tag: {{.Config.Image}} | Digest: {{.Image}}' oracle_app```
+___________________________________________________________________________________________________________________________________
 
-
-#Verification of Reboot and Logs
+# Verification of Reboot and Logs
 ![Pic1](Screenshot1.png)
 ![Pic2](Screenshot2.png)
