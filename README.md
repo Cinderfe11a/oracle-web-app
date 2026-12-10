@@ -124,6 +124,6 @@ CMD ["python", "app.py"]
     * ```docker inspect --format='Tag: {{.Config.Image}} | Digest: {{.Image}}' oracle_app```
 
 
-
+#Verification of Reboot and Logs
 ![Pic1](Screenshot1.png)
 ![Pic2](Screenshot2.png)
