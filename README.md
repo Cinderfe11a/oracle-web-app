@@ -125,4 +125,5 @@ CMD ["python", "app.py"]
 
 
 
-![Pic1]()
+![Pic1](Screenshot From 2026-12-09 20-37-37.png)
+![Pic2](Screenshot From 2026-12-09 20-38-15.png)
