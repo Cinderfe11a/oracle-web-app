@@ -122,3 +122,7 @@ CMD ["python", "app.py"]
     * ```docker logs oracle_app```
   - Deployed Image Tag
     * ```docker inspect --format='Tag: {{.Config.Image}} | Digest: {{.Image}}' oracle_app```
+
+
+
+![Pic1]()
