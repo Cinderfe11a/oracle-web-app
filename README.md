@@ -116,6 +116,7 @@ CMD ["python", "app.py"]
     * ```docker kill --signal=SIGHUP oracle_app```
       
   - Verify automatic recovery
+    * ```sudo systemctl status docker```
     
   - Reboot VM and verify service startup (Show captured reboot evidence)
     * ```journalctl --list-boots```
