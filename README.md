@@ -16,7 +16,13 @@
     - Create container
       * oracle_app
     - Ensure recovery and correct outputs
-        
+
+  ## Improvements: 
+  1. A robust script could be created and placed in User Data to remove manual steps.
+  2. EC2 + Auto Scaling + Two or more Availability Zones + Application Load Balancer for failover.
+  3. Utilizing AWS Web Access Firewall instead of ufw.
+  4. AWS Cloudwatch for healthchecks and notifications
+  
 # Implementation
 ## In User Data:
 ```bash
@@ -34,8 +40,6 @@ ufw allow from VIEWER_IP to any port 8080 proto tcp
 
 ## Docker Setup
 ```
-<summary>Code from Docker to set up the official repository<summary>
-
 sudo apt update
 sudo apt install ca-certificates curl
 sudo install -m 0755 -d /etc/apt/keyrings
@@ -113,7 +117,7 @@ CMD ["python", "app.py"]
   - Verify automatic recovery
     
   - Reboot VM and verify service startup (Show captured reboot evidence)
-    
+    * ```journalctl --list-boots```
   - Docker Logs
     * ```docker logs oracle_app```
   - Deployed Image Tag
